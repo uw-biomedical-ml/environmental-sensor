@@ -15,7 +15,7 @@ All 6 *.dxf original files for the enclosure used by the research project.
 * "front" -- refers to the side with the cutouts for power, most often in the back of the images we've provided
 * "back" -- refers to the side dominate by horizontal vents and connection tabs along the full top edge, most often in the front of the images we've provided
 * "sen55" -- the side with the design guide compliant openings for the SEN55 input and output ports
-* "ani-sen55" -- the side opposite the SEN55
+* "anti-sen55" -- the side opposite the SEN55
 * "bot" -- the bottom
 * "top" -- the top L-shaped panel with the cut-out for the touchscreen display
   

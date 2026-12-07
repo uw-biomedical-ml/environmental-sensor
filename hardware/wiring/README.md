@@ -2,7 +2,10 @@
 
 This document is the practical build guide for the environmental sensor hardware implemented in this repository. It describes the wiring needed to reproduce the sensor stack and is intended to be used alongside the firmware in [../../firmware/sensor/sensor.ino](../../firmware/sensor/sensor.ino) and the BOM files in [../BOM_electronics.md](../BOM_electronics.md) and [../BOM_assembly.md](../BOM_assembly.md).
 
-> Important: Program the RTC and flash the ESP32-S2 firmware before wiring the final assembly or running the bench test procedure. The hardware should be checked after programming, not before.
+> **Important:** Before wiring the stack, running the bench test, or assembling the enclosure, complete three prep steps:
+> 1. Solder the single sleep-mode jumper on the back of the 2.8" TFT display.
+> 2. Insert the coin battery into the DS3231 RTC and set its time (see the [RTC setup guide](../../firmware/rtc/README.md)).
+> 3. Flash the main sensor firmware to the ESP32-S2 (see the [firmware guide](../../firmware/README.md)).
 
 ## Scope
 
@@ -66,7 +69,7 @@ The firmware explicitly defines:
 - `SD_CS = 9`
 
 This means the display and SD card are not on the same bus as the sensors; they are using the MCU’s SPI-connected display and SD interfaces. The TFT form factor is a shield with header pins that connect directly to the ESP32-S2
-board; no additional wiring is required.
+board; no additional wiring is required. However, in order for the TFT to sleep, there is one solder point that must be completed on the back of the TFT.
 
 ### 3) Power strategy
 The design uses a 12 V DC wall-power architecture because the SEN55 and TFT display draw enough power that the unit is intended to remain stationary for continuous logging. A 6V DC adapter could potentially be used; the AI-READI project used only 12 V adapters.
@@ -80,7 +83,7 @@ For the AI-READI project, the system was treated as a wall-powered, stationary u
 | Component | Interface | Connected to | Purpose | Notes |
 | --- | --- | --- | --- | --- |
 | ESP32-S2 Metro | Power | 12 V wall adapter | Main system power | Board barrel jack is used in the design |
-| TFT display | SPI | ESP32-S2 SPI pins | User display and touch UI | Display backlight is controlled in firmware |
+| TFT display | SPI | ESP32-S2 SPI pins | User display and touch UI | Display backlight is controlled in firmware; 1 solder point required |
 | SD card | SPI | ESP32-S2 SD SPI pins | Local data logging | `SD_CS = 9` in firmware |
 | RTC DS3231 | I2C | Metro I2C bus | Independent timekeeping | Maintains timestamp even when unplugged |
 | AS7341 | I2C | Metro I2C bus | Visible and NIR spectral capture | See firmware `as7341.begin()` |

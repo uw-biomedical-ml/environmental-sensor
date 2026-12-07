@@ -161,7 +161,7 @@ Follow this procedure before finalizing the enclosure assembly.
 Follow this sequence:
 
 1. review the BOMs
-2. wire the bench prototype
-3. verify the system with the firmware
+2. solder the TFT sleep-mode jumper, set the RTC, and flash the ESP32-S2 firmware
+3. wire and bench-test the prototype
 4. assemble the enclosure
 5. finalize the installation

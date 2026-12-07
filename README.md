@@ -26,20 +26,36 @@ Contains the microcontroller code for the ESP32-S2.
 Contains the physical specifications, BOMs, and 3D files for the sensor build. *(The bill of materials files are available now; others will be uploaded soon).*
 * **BOMs:** `BOM_electronics.md` (required electronics) and `BOM_assembly.md` (optional case hardware) list the necessary components.
 * **`/wiring`:** Diagrams, schematics, and photos for connecting the electronics. *We highly recommend starting here to test your components before printing the case.*
-* **`/enclosure`:** 3D printable files (STLs) for the 6-piece external case and internal PLA component trays, along with physical assembly notes.
+* **`/enclosure`:** Laser-cut .dxf files for the 6-piece external case and 3D printable .stl files for the internal PLA/PETG component trays, along with physical assembly notes.
 * **`/board_models`:** 3D reference models (digital twins) of the electronic boards for those looking to design custom CAD enclosures.
+
+## Preparation Before Bench Testing
+
+Before laying out the electronics on the bench or running any wiring validation, program the RTC and the ESP32-S2 first.
+
+1. **Program the RTC:** Load [firmware/rtc/rtc.ino](firmware/rtc/rtc.ino) to the MCU board, connect the DS3231 RTC, and set the current date/time. This ensures the sensor has a valid timestamp before the main data collection firmware is used.
+2. **Program the ESP32-S2:** Load [firmware/sensor/sensor.ino](firmware/sensor/sensor.ino) to the ESP32-S2 using the appropriate Adafruit ESP32-S2 board definition in the Arduino IDE or platform configuration. This is the main sensor firmware that initializes the sensors, logs to the SD card, and controls the display.
+3. **Then complete the bench test:** Once the RTC is initialized and the main firmware is on the controller, lay out the components and validate the wiring and sensor communications on the bench.
 
 ## Getting Started Workflow
 
 If you are building a sensor from scratch, we recommend the following sequence:
 
 1. **Source Components:** Gather the required parts listed in `/hardware/BOM_electronics.md`.
-2. **Wire and Test:** Follow the guides in `/hardware/wiring` to connect the electronics on your desk. 
-3. **Flash Firmware:** Navigate to the `/firmware` directory to install the required libraries, set the RTC clock, and flash the main sensor code to verify the hardware is communicating properly.
+2. **Program the RTC and Controller:** Load [firmware/rtc/rtc.ino](firmware/rtc/rtc.ino) to set the RTC time, then load [firmware/sensor/sensor.ino](firmware/sensor/sensor.ino) to the ESP32-S2.
+3. **Wire and Test on the Bench:** Follow the guides in `/hardware/wiring` to connect the electronics on your desk and validate the sensor stack before final assembly.
 4. **Assemble the Case:** Once the bare electronics are functioning, gather the hardware from `/hardware/BOM_assembly.md` and follow the instructions in `/hardware/enclosure` to print and assemble the physical unit.
 
 ---
-*For general project information, please visit [aireadi.org](https://aireadi.org).*
+
+## Related Resources & DOIs
+
+* **Hardware & Firmware Archive (Zenodo):** [doi:10.5281/zenodo.24405980](https://doi.org/10.5281/zenodo.24405980)
+* **Co-Location Reproducibility Package (Zenodo):** *[DOI to be added upon release]*
+* **AI-READI Year-3 Dataset (v3.0.0):** [doi:10.60775/fairhub.3](https://doi.org/10.60775/fairhub.3) (authentication required)
+* **Dataset & Sensor Modality Documentation:** [docs.aireadi.org/docs/3/dataset/environment/](https://docs.aireadi.org/docs/3/dataset/environment/)
+* **Data Processing Pipeline:** [github.com/AI-READI/fairhub-pipeline/tree/main/env_sensor](https://github.com/AI-READI/fairhub-pipeline/tree/main/env_sensor)
+* **Project Overview:** [aireadi.org](https://aireadi.org)
 
 ## License and Citation
 

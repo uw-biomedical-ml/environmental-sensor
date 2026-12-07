@@ -23,7 +23,7 @@ Contains the microcontroller code for the ESP32-S2.
 * **`/rtc`:** A standalone utility used strictly for setting the correct time on the precision RTC board.
 
 ### 2. `/hardware`
-Contains the physical specifications, BOMs, and 3D files for the sensor build. *(The bill of materials files are available now; others will be uploaded soon).*
+Contains the physical specifications, BOMs, and 3D files for the sensor build. 
 * **BOMs:** `BOM_electronics.md` (required electronics) and `BOM_assembly.md` (optional case hardware) list the necessary components.
 * **`/wiring`:** Diagrams, schematics, and photos for connecting the electronics. *We highly recommend starting here to test your components before printing the case.*
 * **`/enclosure`:** Laser-cut .dxf files for the 6-piece external case and 3D printable .stl files for the internal PLA/PETG component trays, along with physical assembly notes.
@@ -83,3 +83,5 @@ If you use these hardware designs, firmware, or documentation in your research, 
   year={2026},
   publisher={Publisher}
 }
+```
+

@@ -1,5 +1,4 @@
 # Hardware / Enclosure
-🚧 Work in Progress: This repository is currently under active development. Files and documentation are being added incrementally.
 
 This directory contains the design files needed to order the acrylic panels for the sensor enclosure and to 3D-print the component tray.
 
@@ -20,3 +19,8 @@ All 6 *.dxf original files for the enclosure used by the research project.
 * "top" -- the top L-shaped panel with the cut-out for the touchscreen display
   
 Caution: we may swap the front/back naming to align with drawings and photographs in updated versions of this documentation.
+
+### Material & Fabrication Notes
+* **Acrylic panels (`*.dxf`):** Laser-cut from **0.118" (3 mm) clear PMMA acrylic** (used in the optical attenuation testing reported in the paper's Supplement S7).
+* **Component trays (`*.stl`):** 3D-printed in **PLA or PETG**.
+* **Fabrication:** Any laser-cutting service that supports 0.118" clear acrylic and `.dxf` files can be used. While we do not endorse any specific vendor, we used [SendCutSend](https://sendcutsend.com) for small-batch orders that met our specifications. For the PLA/PETG trays, we used [Craftcloud](https://craftcloud3d.com/).

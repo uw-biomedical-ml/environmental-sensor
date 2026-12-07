@@ -94,7 +94,8 @@ For the AI-READI project, the system was treated as a wall-powered, stationary u
 Lay out the electronics on a bench before final assembly so the signal routing is clear and the wiring can be checked in a simple, accessible arrangement. 
 
 The figure below shows the benchtop assembly of the components. If desired, the display could be attached at this stage, the unit plugged in and the bench test could be performed before finalizing all of the fasteners.
-- Connect the 3 short, multi-color I2C cables as shown; note that the connectors are asymmetrical so that they accidentally be connected in the wrong orientation
+- Connect the 3 short, multi-color I2C cables as shown; note that the connectors are asymmetrical so they won't accidentally be connected in the wrong orientation
+- Connect the longer cable from the level shifter to the SEN55; this cable also has asymmetrical connectors
 - Attach the ESP32-S2 to the base
 - Attach the RTC to the base
 - Note that the figure below shows the assembly at this point in the process

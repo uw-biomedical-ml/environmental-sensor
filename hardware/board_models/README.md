@@ -1,7 +1,5 @@
 # Reference Board Models
 
-> **🚧 Work in Progress:** This repository is currently under active development. Files and documentation are being added incrementally.
-
 This directory contains 3D reference models (digital twins) of the physical electronic components used in the environmental sensor. 
 
 **Note:** These files are provided strictly as dimensional references for use in CAD software to help you design custom enclosures or modify our existing case. They are *not* intended to be 3D printed.
